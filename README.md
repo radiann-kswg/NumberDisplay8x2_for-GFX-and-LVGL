@@ -70,6 +70,14 @@ INT8 全 256 値と符号拡張、FP16 全 65,536 パターンを検査する。
 
 [shapofont](https://github.com/shapoco/shapofont) の文字をビットマップにして埋め込む方法を参考に、GFX と LVGL の両方から読める 1 行 1 バイトの配列にした。GFXfont 専用の構造体は使わない。
 
-[でんきチップ](https://github.com/hicchicc/x8y12pxDenkiChip/tree/a9c01147fb823e2175632585acef4b32222a0679) の [TTF](https://raw.githubusercontent.com/hicchicc/x8y12pxDenkiChip/a9c01147fb823e2175632585acef4b32222a0679/fonts/ttf/x8y12pxDenkiChip.ttf) から必要な 29 文字を 12 px で抽出。再生成は Pillow 13.0.0 で `python3 make_font.py x8y12pxDenkiChip.ttf` を実行する。TTF はリポジトリに含まない。
+[でんきチップ](https://github.com/hicchicc/x8y12pxDenkiChip/tree/a9c01147fb823e2175632585acef4b32222a0679) の TTF から 29 文字を 12 px で抽出した。通常の描画やテストには同梱の `glyphs.h` だけを使う。フォント本体は再生成するときだけ `fonts/denki` に取得する。Pillow 13.0.0 で確認。
+
+```sh
+git submodule update --init -- fonts/denki
+python3 make_font.py
+git diff --exit-code -- glyphs.h
+```
+
+フォントの版を更新するときは OFL.txt と字形の変化を確認し、プレビューを再生成する。サブモジュール内で編集しない。[shapofont の変換手順](https://github.com/shapoco/shapofont/tree/ee18b2795b3eb64abd36ef4b92a6ac1a0d690b44) は PNG から GFXfont・LVGL 専用データを作る場合の参考資料。ここでは TTF から両方に共通の配列を直接作るため依存に含めない。
 
 [glyphs.h](glyphs.h) の派生字形は Copyright 2026 The x8y12pxDenkiChip Project Authors、[SIL OFL 1.1](OFL.txt)。この字形を組み込んで配布するときは著作権表示を含む OFL.txt も同梱する。

@@ -1,0 +1,3 @@
+[submodule "fonts/denki"]
+	path = fonts/denki
+	url = https://github.com/hicchicc/x8y12pxDenkiChip.git

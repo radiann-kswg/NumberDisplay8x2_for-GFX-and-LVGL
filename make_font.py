@@ -4,7 +4,13 @@ import sys
 from PIL import ImageFont
 
 chars = "0123456789ABCDEFHIKNOPRTVX.+-"
-font = ImageFont.truetype(sys.argv[1], 12)
+root = Path(__file__).resolve().parent
+source = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'fonts/denki/fonts/ttf/x8y12pxDenkiChip.ttf'
+if not source.is_file():
+    raise SystemExit('Missing font. Run git submodule update --init -- fonts/denki or pass the TTF path.')
+if len(sys.argv) == 1 and (root / 'OFL.txt').read_text(encoding='utf-8') != (root / 'fonts/denki/OFL.txt').read_text(encoding='utf-8'):
+    raise SystemExit('Review the changed font license before regenerating glyphs.')
+font = ImageFont.truetype(str(source), 12)
 rows = ['// Derived from x8y12pxDenkiChip, SIL OFL 1.1. See OFL.txt.',
         '#pragma once', '#include <stdint.h>', 'namespace panel {',
         f'static const char codes[] = "{chars}";',
