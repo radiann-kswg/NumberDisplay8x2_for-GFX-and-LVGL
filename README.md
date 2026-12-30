@@ -18,6 +18,10 @@
 
 ## 入力と更新
 
+![型・語・表示許可・経路のOVを受け取り、値を文字にし、128×64の画面を描いてGFXとLVGLへ渡す流れ。例は0xFF96から−106、HEX 96、OV](docs/design/images/display-flow.png)
+
+[画面の配置と 4 つの状態](docs/design/images/screen-layout.png) ・ [INT8 と FP16 の読み方](docs/design/images/int8-binary16.png) ・ [図の一覧](docs/design/images/README.md)
+
 ```cpp
 #include "panel.h"
 static panel::Frame frame;
