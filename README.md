@@ -81,3 +81,5 @@ git diff --exit-code -- glyphs.h
 フォントの版を更新するときは OFL.txt と字形の変化を確認し、プレビューを再生成する。サブモジュール内で編集しない。[shapofont の変換手順](https://github.com/shapoco/shapofont/tree/ee18b2795b3eb64abd36ef4b92a6ac1a0d690b44) は PNG から GFXfont・LVGL 専用データを作る場合の参考資料。ここでは TTF から両方に共通の配列を直接作るため依存に含めない。
 
 [glyphs.h](glyphs.h) の派生字形は Copyright 2026 The x8y12pxDenkiChip Project Authors、[SIL OFL 1.1](OFL.txt)。この字形を組み込んで配布するときは著作権表示を含む OFL.txt も同梱する。
+
+会話用の設定 SOUL.md は MIT の対象外で、[別の利用条件](ROLEPLAY-LICENSE.md) による。
